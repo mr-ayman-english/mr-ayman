@@ -1,4 +1,4 @@
-const V="ca-v35";const FILES=["./","./index.html","./manifest.webmanifest","./v35-1.txt","./v35-2.txt","./v35-3.txt","./v35-4.txt","./v35-5.txt","./v35-6.txt"];
+const V="ca-v36";const FILES=["./","./index.html","./manifest.webmanifest","./v36-1.txt","./v36-2.txt","./v36-3.txt","./v36-4.txt","./v36-5.txt","./v36-6.txt"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)));});
